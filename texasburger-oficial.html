@@ -66,16 +66,16 @@ h1{font-size:clamp(32px,6vw,64px);margin:12px 0 8px;line-height:1;color:var(--wi
 <div class="grid" id="grid"></div>
 <div class="bar"><div class="total"><b id="total">$ 0</b><small id="count">0 productos</small></div>
 <button class="cart-btn" id="ver">Ver carrito <span class="count" id="badge">0</span></button>
-<a class="btn btn-wine" id="wa" href="#">Pedir por WhatsApp</a></div>
+<button class="btn btn-wine" id="arriba">Volver arriba</button></div>
 <div class="overlay" id="ov"></div>
 <div class="sheet" id="sheet"><button class="close" id="close">X</button><h2>Tu pedido</h2>
-<div class="seg"><button id="modoMesa" class="on"> En la mesa</button><button id="modoDom"> Domicilio</button></div>
+<div class="seg"><button id="modoMesa" class="on">En la mesa</button><button id="modoDom">Domicilio</button><button id="modoLlevar">Para llevar</button></div>
 <input class="campo" id="mesa" placeholder="Mesa donde estas (ej. Mesa 7)" required>
 <div id="avisoMesa" style="color:var(--wine);font-size:11px;margin:-4px 0 10px"> Escribe en que mesa estas para enviar el pedido.</div>
 <input class="campo" id="direccion" placeholder="Direccion para el domicilio" style="display:none">
 <input class="campo" id="nombre" placeholder="Nombre de quien recibe" style="display:none">
 <input class="campo" id="telefono" placeholder="Numero para llamadas" inputmode="tel" style="display:none">
-<div id="list"></div><div class="grand"><span>Total de la cuenta</span><span id="total2">$ 0</span></div>
+<div style="color:var(--wine);font-size:11px;margin:2px 0 10px">Todo pedido debe pagarse antes de prepararse.</div><div id="list"></div><div class="grand"><span>Total de la cuenta</span><span id="total2">$ 0</span></div>
 <a class="enviar" id="wa2" href="#">Enviar pedido por WhatsApp</a></div>
 <script>
 const BASE="https://texasburger.com.co";
@@ -102,7 +102,7 @@ function actualizar(){
  document.getElementById("total").textContent=money(total);document.getElementById("total2").textContent=money(total);
  document.getElementById("count").textContent=count+" producto"+(count===1?"":"s");document.getElementById("badge").textContent=count;
  const mesaVal=document.getElementById("mesa").value.trim();
- const entrega=modo==="mesa"?` Mesa: ${mesaVal||"POR CONFIRMAR"}`:` Domicilio  ${document.getElementById("direccion").value.trim()||"Direccion por confirmar"}\n   Nombre: ${document.getElementById("nombre").value.trim()||"Por confirmar"}\n   Telefono: ${document.getElementById("telefono").value.trim()||"Por confirmar"}`;
+ const entrega=modo==="mesa"?`Mesa: ${mesaVal||"POR CONFIRMAR"}`:modo==="llevar"?`Para llevar - Nombre: ${document.getElementById("nombre").value.trim()||"Por confirmar"}\n   Telefono: ${document.getElementById("telefono").value.trim()||"Por confirmar"}`:`Domicilio - ${document.getElementById("direccion").value.trim()||"Direccion por confirmar"}\n   Nombre: ${document.getElementById("nombre").value.trim()||"Por confirmar"}\n   Telefono: ${document.getElementById("telefono").value.trim()||"Por confirmar"}`;
  const puedeEnviar=modo!=="mesa"||mesaVal!=="";
  document.getElementById("avisoMesa").style.display=(modo==="mesa"&&!mesaVal)?"block":"none";
  let msg=puedeEnviar?`Hola Texas Burger  Quiero hacer un pedido (${modo==="mesa"?"en mesa":"domicilio"}).
@@ -115,7 +115,7 @@ ${entrega}
  msg+=`
 Total de la cuenta: ${money(total)}`;
  const url=`https://wa.me/573177697818?text=${encodeURIComponent(msg)}`;
- document.getElementById("wa").href=url;document.getElementById("wa2").href=url;
+ const wa=document.getElementById("wa"); if(wa) wa.href=url; document.getElementById("wa2").href=url;
  document.getElementById("list").innerHTML=count?lineas.map(({p,e,v},i)=>`<div class="linea"><b>${p.name}</b><div class="precio">${money(v*e.q)}</div><textarea class="obs" data-o="${i}" placeholder="Observacion (ej. sin cebolla)">${e.obs}</textarea><div class="qty"><button data-m="${i}">-</button><b>${e.q}</b><button data-p="${i}">+</button></div></div>`).join(""):`<p style="color:var(--muted);font-size:12px">Aun no agregas productos.</p>`;
  document.querySelectorAll("[data-o]").forEach(t=>t.oninput=()=>{Object.values(carrito)[+t.dataset.o].obs=t.value;actualizar()});
  document.querySelectorAll("[data-m],[data-p]").forEach(b=>b.onclick=()=>{const k=Object.keys(carrito)[+(b.dataset.m??b.dataset.p)];if(b.dataset.m!==undefined){carrito[k].q--;if(carrito[k].q<=0)delete carrito[k]}else carrito[k].q++;actualizar()});
@@ -124,8 +124,10 @@ const ov=document.getElementById("ov"),sheet=document.getElementById("sheet");
 function openSheet(){ov.classList.add("on");sheet.classList.add("on")}
 function closeSheet(){ov.classList.remove("on");sheet.classList.remove("on")}
 document.getElementById("ver").onclick=openSheet;document.getElementById("close").onclick=closeSheet;ov.onclick=closeSheet;
-document.getElementById("modoMesa").onclick=()=>{modo="mesa";document.getElementById("modoMesa").classList.add("on");document.getElementById("modoDom").classList.remove("on");document.getElementById("mesa").style.display="block";document.getElementById("direccion").style.display="none";document.getElementById("nombre").style.display="none";document.getElementById("telefono").style.display="none";actualizar()};
-document.getElementById("modoDom").onclick=()=>{modo="dom";document.getElementById("modoDom").classList.add("on");document.getElementById("modoMesa").classList.remove("on");document.getElementById("mesa").style.display="none";document.getElementById("direccion").style.display="block";document.getElementById("nombre").style.display="block";document.getElementById("telefono").style.display="block";actualizar()};
+document.getElementById("modoMesa").onclick=()=>{modo="mesa";document.getElementById("modoMesa").classList.add("on");document.getElementById("modoDom").classList.remove("on");document.getElementById("modoLlevar").classList.remove("on");document.getElementById("mesa").style.display="block";document.getElementById("direccion").style.display="none";document.getElementById("nombre").style.display="none";document.getElementById("telefono").style.display="none";actualizar()};
+document.getElementById("modoDom").onclick=()=>{modo="dom";document.getElementById("modoDom").classList.add("on");document.getElementById("modoMesa").classList.remove("on");document.getElementById("modoLlevar").classList.remove("on");document.getElementById("mesa").style.display="none";document.getElementById("direccion").style.display="block";document.getElementById("nombre").style.display="block";document.getElementById("telefono").style.display="block";actualizar()};
+document.getElementById("modoLlevar").onclick=()=>{modo="llevar";document.getElementById("modoLlevar").classList.add("on");document.getElementById("modoMesa").classList.remove("on");document.getElementById("modoDom").classList.remove("on");document.getElementById("mesa").style.display="none";document.getElementById("direccion").style.display="none";document.getElementById("nombre").style.display="block";document.getElementById("telefono").style.display="block";actualizar()};
+document.getElementById("arriba").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 document.getElementById("mesa").oninput=actualizar;document.getElementById("direccion").oninput=actualizar;document.getElementById("nombre").oninput=actualizar;document.getElementById("telefono").oninput=actualizar;
 pintar();actualizar();
 </script></body></html>
