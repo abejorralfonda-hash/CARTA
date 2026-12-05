@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartas Digitales | Pedidos por WhatsApp</title>
+<meta name="description" content="Creamos cartas digitales con fotos, precios, carrito, QR para mesas y pedidos directos a WhatsApp. Sin comisiones y sin mensualidad.">
+<style>
+:root{--bg:#0b0b0b;--card:#151515;--line:#2a2a2a;--gold:#d6a956;--text:#f5f1ea;--muted:#9b9b9b;--green:#22c55e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{font-weight:700;letter-spacing:.08em;color:var(--gold);font-size:15px}
+.navlinks{display:flex;gap:22px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#111;font-weight:700;border-radius:999px;padding:13px 22px;font-size:14px;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-line{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-green{background:var(--green);color:#06140b}
+.hero{padding:90px 0 70px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 0%,#1c160c 0,var(--bg) 60%)}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:0 auto 18px;max-width:850px;font-family:Georgia,serif;font-weight:400}
+.hero p{color:var(--muted);max-width:680px;margin:0 auto 30px;font-size:17px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.section{padding:74px 0;border-bottom:1px solid var(--line)}
+.section h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,42px);margin:0 0 12px}
+.section .lead{color:var(--muted);max-width:720px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .num{color:var(--gold);font-size:12px;letter-spacing:.15em;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;right:18px;top:14px;color:var(--gold);font-size:34px;font-weight:700;opacity:.25}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.price .big{font-size:38px;color:var(--gold);font-weight:700;margin:6px 0}
+.price small{color:var(--muted)}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.demo .card{border-color:#3a2d14}
+.demo h3{color:var(--gold)}
+.cta{text-align:center;padding:80px 0}
+.cta h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,48px);margin:0 0 18px}
+footer{padding:30px 0;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.pill{display:inline-block;background:#1e1a10;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:11px;margin-bottom:14px}
+ul.clean{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+ul.clean li{margin-bottom:7px}
+@media(max-width:640px){.navlinks{display:none}.hero{padding:60px 0 50px}.section{padding:54px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">CARTAS DIGITALES</div>
+    <nav class="navlinks">
+      <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#ejemplos">Ejemplos</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="https://wa.me/573128483775?text=Hola%2C%20quiero%20cotizar%20una%20carta%20digital%20para%20mi%20restaurante">Cotizar por WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="eyebrow">Restaurantes · Bello, Envigado y Medellín</div>
+    <h1>Tu restaurante, pidiendo por WhatsApp.</h1>
+    <p>Una carta web que abre rápido en el celular: fotos, precios y un carrito que arma el pedido y lo envía directo a tu WhatsApp. Sin comisiones de apps y sin reimprimir la carta cada vez que cambia un precio.</p>
+    <div class="hero-actions">
+      <a class="btn btn-green" href="https://wa.me/573128483775?text=Hola%2C%20quiero%20cotizar%20una%20carta%20digital%20para%20mi%20restaurante">Cotizar mi carta</a>
+      <a class="btn btn-line" href="#ejemplos">Ver ejemplos</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="wrap">
+    <h2>Todo lo que tu carta necesita.</h2>
+    <p class="lead">Diseñada para que el cliente pida solo, sin llamar y sin esperar a que le contesten.</p>
+    <div class="grid">
+      <div class="card"><div class="num">01</div><h3>Menú con fotos y precios</h3><p>Tu carta real, organizada por categorías y con fotos de verdad. Se ve bien en cualquier celular.</p></div>
+      <div class="card"><div class="num">02</div><h3>Carrito y pedido</h3><p>El cliente agrega platos, escribe observaciones y recibe el total antes de enviar el pedido.</p></div>
+      <div class="card"><div class="num">03</div><h3>QR para las mesas</h3><p>Imprimimos el QR para cada mesa. Escanean y piden sin descargar nada.</p></div>
+      <div class="card"><div class="num">04</div><h3>Mesa, domicilio o para llevar</h3><p>El sistema pregunta dónde está el cliente y ajusta el pedido y el mensaje final.</p></div>
+      <div class="card"><div class="num">05</div><h3>Sabores y observaciones</h3><p>Desplegables para elegir sabor, cantidad y detalles como “sin cebolla”.</p></div>
+      <div class="card"><div class="num">06</div><h3>Cambios cuando quieras</h3><p>Sube nuevos platos o cambia precios. Sin mensualidad y sin depender de una app.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ejemplos">
+  <div class="wrap">
+    <h2>Así se ve una carta profesional.</h2>
+    <p class="lead">Dos ejemplos reales, armados con fotos, carrito y pedido directo por WhatsApp.</p>
+    <div class="demo">
+      <div class="card"><span class="pill">Ejemplo 1</span><h3>D'Kche Burger</h3><p>Carta negra y dorada, 37 productos, sabores desplegables, reservas y pedido por WhatsApp.</p><p style="margin-top:18px"><a class="btn btn-line" href="https://is.gd/z87bHe" target="_blank" rel="noopener">Ver D'Kche</a></p></div>
+      <div class="card"><span class="pill">Ejemplo 2</span><h3>Texas Burger</h3><p>Carta digital con fotos, precios, carrito y envío del pedido directo al WhatsApp del local.</p><p style="margin-top:18px"><a class="btn btn-line" href="https://is.gd/ypG1VE" target="_blank" rel="noopener">Ver Texas Burger</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="precios">
+  <div class="wrap">
+    <h2>Precios claros, sin sorpresas.</h2>
+    <p class="lead">Pago único. Sin mensualidad y sin comisiones por pedido.</p>
+    <div class="price">
+      <div class="card"><div class="num">CARTA DIGITAL</div><div class="big">$250.000</div><p>Pago único. Incluye carta con fotos y precios, carrito, pedido por WhatsApp, QR para mesas y entrega en 48 horas.</p></div>
+      <div class="card"><div class="num">DOMINIO PROPIO</div><div class="big">$200.000</div><p>Para dejar la carta bajo el dominio de tu correo, por ejemplo <b>carta.turestaurante.com</b>. Precio especial de primeros clientes.</p></div>
+      <div class="card"><div class="num">MODIFICACIONES</div><div class="big">1 mes gratis</div><p>Cambios de precios, fotos y platos durante el primer mes. Después, $20.000 por plato modificado o nuevo.</p></div>
+    </div>
+    <div style="margin-top:24px"><a class="btn" href="https://wa.me/573128483775?text=Hola%2C%20quiero%20cotizar%20una%20carta%20digital%20para%20mi%20restaurante">Cotizar por WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="wrap">
+    <h2>¿Cómo empezamos?</h2>
+    <div class="steps">
+      <div class="step"><h3>1. Envía tu carta</h3><p>Mandamos la carta en foto o PDF. Si no la tienes, nos dices los platos y precios.</p></div>
+      <div class="step"><h3>2. La armamos</h3><p>Preparamos el diseño, las fotos, el carrito y el QR. Entrega en 48 horas.</p></div>
+      <div class="step"><h3>3. Recibes tu link</h3><p>Te entregamos el link y el QR listo para imprimir en las mesas y compartir por WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Haz que tu cliente pida solo.</h2>
+    <p class="lead" style="margin:0 auto 26px">Escríbenos y le decimos el precio exacto para tu restaurante.</p>
+    <a class="btn btn-green" href="https://wa.me/573128483775?text=Hola%2C%20quiero%20cotizar%20una%20carta%20digital%20para%20mi%20restaurante">WhatsApp 312 848 3775</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Cartas Digitales · Bello, Envigado y Medellín · Hecho por Vanegas DJ</div>
+</footer>
+</body>
+</html>
